@@ -123,8 +123,8 @@ list.addEventListener("click", (event) => {
   //   2. updateCounter() et saveTodos()
   if (event.target.classList.contains("delete-btn")) {
     event.target.closest("li").remove();
-    updateCounter;
-    saveTodos;
+    updateCounter();
+    saveTodos();
   }
 });
 
@@ -150,15 +150,21 @@ function updateCounter() {
 
   // TODO : écris le texte dans `counter` (textContent).
   //        Utilise "tâche restante" quand remaining vaut 0 ou 1, "tâches restantes" sinon.
-}
+const label = remaining > 1 ? "tâches restantes" : "tâche restante";
+counter.textContent = `${remaining} ${label}`;
+
+} 
 
 
 // ---------- Étape 7 : Supprimer les tâches terminées (structure fournie) ----------
 clearBtn.addEventListener("click", () => {
   // TODO : sélectionne tous les li.completed (querySelectorAll) et supprime-les un par un
   //        (forEach + remove())
+  list.querySelectorAll("li.completed").forEach((li) => li.remove());
 
   // TODO : updateCounter() et saveTodos()
+  updateCounter();
+  saveTodos();
 });
 
 
