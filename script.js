@@ -87,16 +87,29 @@ function createTodoItem(text, completed = false) {
 // ---------- Étape 4 : Gérer la soumission du formulaire (structure fournie) ----------
 form.addEventListener("submit", (event) => {
   // TODO : appelle event.preventDefault() pour éviter le rechargement de la page
+  event.preventDefault();
 
   // TODO : lis input.value et nettoie-le avec trim()
+  const text = input.value.trim();
 
   // TODO : si le texte est vide -> showError("Veuillez saisir une tâche.") puis return
+  if (text == ""){
+    showError("Veuillez saisir une tache.");
+    return;
+  }
 
   // TODO : sinon :
   //   1. hideError()
   //   2. crée la tâche avec createTodoItem(...) et ajoute-la à `list` (appendChild)
   //   3. vide l'input (input.value = "") et redonne-lui le focus (input.focus())
   //   4. updateCounter() et saveTodos()
+  hideError;
+  list.appendChild(createTodoItem(text));
+  input.value = "";
+  input.focus();
+  updateCounter();
+  saveTodos;
+  applyFilter();
 });
 
 
@@ -108,6 +121,11 @@ list.addEventListener("click", (event) => {
   // TODO : si event.target a la classe "delete-btn" (classList.contains) :
   //   1. supprime son <li> parent  ->  event.target.closest("li").remove()
   //   2. updateCounter() et saveTodos()
+  if (event.target.classList.contains("delete-btn")) {
+    event.target.closest("li").remove();
+    updateCounter;
+    saveTodos;
+  }
 });
 
 list.addEventListener("change", (event) => {
@@ -115,6 +133,12 @@ list.addEventListener("change", (event) => {
   //   1. bascule la classe "completed" sur son <li> :
   //        event.target.closest("li").classList.toggle("completed", event.target.checked)
   //   2. updateCounter() et saveTodos()
+  if (event.target.type === "checkbox") {
+    event.target.closest("li").classList.toggle("completed", event.target.checked);
+    updateCounter();
+    saveTodos();
+    applyFilter();
+  }
 });
 
 
