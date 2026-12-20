@@ -65,7 +65,7 @@ function createTodoItem(text, completed = false) {
   const span = document.createElement("span");
   span.className = "todo-text";
   // TODO : mets `text` dans le span (utilise textContent, pas innerHTML)
-   span.textContent = text;
+  span.textContent = text;
 
 
   // TODO : crée le <button> de suppression :
@@ -79,7 +79,7 @@ function createTodoItem(text, completed = false) {
 
 
   // TODO : ajoute la checkbox, le span et le bouton au li (li.append(...))
-  li.append(checkbox, span, deleteBtn); 
+  li.append(checkbox, span, deleteBtn);
   return li;
 }
 
@@ -93,7 +93,7 @@ form.addEventListener("submit", (event) => {
   const text = input.value.trim();
 
   // TODO : si le texte est vide -> showError("Veuillez saisir une tâche.") puis return
-  if (text == ""){
+  if (text === "") {
     showError("Veuillez saisir une tache.");
     return;
   }
@@ -103,13 +103,13 @@ form.addEventListener("submit", (event) => {
   //   2. crée la tâche avec createTodoItem(...) et ajoute-la à `list` (appendChild)
   //   3. vide l'input (input.value = "") et redonne-lui le focus (input.focus())
   //   4. updateCounter() et saveTodos()
-  hideError;
+  hideError();
   list.appendChild(createTodoItem(text));
   input.value = "";
   input.focus();
   updateCounter();
-  saveTodos;
-  applyFilter();
+  saveTodos();
+
 });
 
 
@@ -137,7 +137,7 @@ list.addEventListener("change", (event) => {
     event.target.closest("li").classList.toggle("completed", event.target.checked);
     updateCounter();
     saveTodos();
-    applyFilter();
+  
   }
 });
 
@@ -150,10 +150,10 @@ function updateCounter() {
 
   // TODO : écris le texte dans `counter` (textContent).
   //        Utilise "tâche restante" quand remaining vaut 0 ou 1, "tâches restantes" sinon.
-const label = remaining > 1 ? "tâches restantes" : "tâche restante";
-counter.textContent = `${remaining} ${label}`;
+  const label = remaining > 1 ? "tâches restantes" : "tâche restante";
+  counter.textContent = `${remaining} ${label}`;
 
-} 
+}
 
 
 // ---------- Étape 7 : Supprimer les tâches terminées (structure fournie) ----------
@@ -181,8 +181,19 @@ function saveTodos() {
   // TODO : parcours list.querySelectorAll("li") et, pour chaque <li>, ajoute un objet (push) :
   //   text      -> le texte de son élément ".todo-text"
   //   completed -> le <li> a-t-il la classe "completed" ?
+  list.querySelectorAll("li").forEach((li) => {
+    todos.push({
+      text: li.querySelector(".todo-text").textContent,
+      completed: li.classList.contains("completed"),
+
+
+
+    });
+  });
 
   // TODO : sauvegarde-le : localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+
 }
 
 function loadTodos() {
@@ -193,6 +204,16 @@ function loadTodos() {
   //        Pour chaque objet, ajoute createTodoItem(text, completed) à `list`.
   //        Entoure le parsing d'un try/catch : des données corrompues ne doivent pas
   //        faire planter l'appli (affiche l'erreur avec console.error et supprime la clé).
+  try {
+    JSON.parse(raw).forEach((todo) => {
+      list.appendChild(createTodoItem(todo.text, todo.completed));
+    });
+  } catch (error) {
+    console.error(error);
+    localStorage.removeItem(STORAGE_KEY);
+
+
+  }
 }
 
 
